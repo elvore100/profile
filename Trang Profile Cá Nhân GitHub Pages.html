@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Cá Nhân | Bio Link</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.7);
+        }
+
+        /* Hiệu ứng Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-card {
+            background: rgba(17, 24, 39, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Background động tinh tế */
+        .bg-mesh {
+            background-color: #f3f4f6;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(217,91%,60%,0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(280,85%,65%,0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(190,90%,50%,0.15) 0px, transparent 50%);
+        }
+        .dark .bg-mesh {
+            background-color: #090d16;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(220,85%,45%,0.25) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(275,80%,45%,0.22) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, hsla(195,85%,35%,0.2) 0px, transparent 50%);
+        }
+
+        /* Hiệu ứng viền sáng Avatar */
+        .avatar-ring {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            padding: 3px;
+        }
+    </style>
+</head>
+<body class="bg-mesh min-h-screen text-gray-800 dark:text-gray-100 transition-colors duration-300 antialiased selection:bg-blue-500 selection:text-white pb-20">
+
+    <!-- DỮ LIỆU CẤU HÌNH MẶC ĐỊNH (Sẽ được tự động cập nhật khi xuất file HTML mới) -->
+    <script id="profile-config-script">
+        const DEFAULT_PROFILE_DATA = {
+            bannerUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop",
+            avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop",
+            name: "Nguyễn Thiên Thiên",
+            verified: true,
+            title: "Digital Creator & Full-Stack Developer",
+            location: "TP. Hồ Chí Minh, Việt Nam",
+            statusText: "Sẵn sàng hợp tác dự án mới",
+            statusColor: "green",
+            bio: "Chào mừng bạn đến với trang cá nhân của mình! Đam mê sáng tạo nội dung số, thiết kế giao diện web hiện đại và phát triển các giải pháp công nghệ tối ưu.",
+            skills: ["UI/UX Design", "Web Development", "Content Creator", "Digital Marketing"],
+            socials: [
+                { id: "s1", name: "Facebook Cá Nhân", subtitle: "Theo dõi cập nhật hàng ngày", url: "https://facebook.com", icon: "fa-brands fa-facebook", color: "#1877F2" },
+                { id: "s2", name: "TikTok Official", subtitle: "@thienthien.dev", url: "https://tiktok.com", icon: "fa-brands fa-tiktok", color: "#000000" },
+                { id: "s3", name: "Liên Hệ Zalo", subtitle: "Nhắn tin trao đổi công việc", url: "https://zalo.me", icon: "fa-solid fa-comment-dots", color: "#0068FF" },
+                { id: "s4", name: "GitHub Repository", subtitle: "Mã nguồn mở & Dự án", url: "https://github.com", icon: "fa-brands fa-github", color: "#6e5494" },
+                { id: "s5", name: "YouTube Channel", subtitle: "Video chia sẻ kiến thức", url: "https://youtube.com", icon: "fa-brands fa-youtube", color: "#FF0000" }
+            ],
+            contacts: [
+                { id: "c1", label: "Số điện thoại", value: "0901 234 567", icon: "fa-solid fa-phone" },
+                { id: "c2", label: "Email công việc", value: "contact@thienthien.vn", icon: "fa-solid fa-envelope" },
+                { id: "c3", label: "MB Bank (Nguyễn Thiên Thiên)", value: "090123456789", icon: "fa-solid fa-building-columns" }
+            ]
+        };
+    </script>
+
+    <!-- THANH CÔNG CỤ TRÊN CÙNG (Chuyển Theme & Trạng thái Admin) -->
+    <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+        <!-- Nút mở bảng Admin (Chỉ hiện khi đã đăng nhập) -->
+        <button id="btn-open-admin-panel" onclick="toggleAdminDrawer(true)" class="hidden items-center gap-2 px-3.5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-lg shadow-blue-500/30 transition-all cursor-pointer">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Quản trị nội dung</span>
+        </button>
+
+        <!-- Nút chuyển Dark / Light Mode -->
+        <button onclick="toggleTheme()" aria-label="Đổi giao diện Sáng/Tối" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-700 dark:text-gray-200 hover:scale-105 active:scale-95 transition-all shadow-md cursor-pointer">
+            <i id="theme-icon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+    </div>
+
+    <!-- CONTAINER CHÍNH CỦA PROFILE -->
+    <main class="max-w-xl mx-auto pt-6 sm:pt-10 px-4">
+        <div class="glass-card rounded-3xl overflow-hidden shadow-2xl transition-all duration-300">
+            
+            <!-- 1. ẢNH BÌA (BANNER) -->
+            <div class="relative h-44 sm:h-52 w-full bg-gray-300 dark:bg-gray-800 overflow-hidden group">
+                <img id="display-banner" src="" alt="Ảnh bìa" onerror="this.src='https://placehold.co/1200x400/1e293b/94a3b8?text=Banner+Cover'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                
+                <!-- Nút sửa nhanh ảnh bìa khi ở chế độ Admin -->
+                <button onclick="openQuickEdit('banner')" class="admin-only hidden absolute top-3 left-3 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/80 text-white text-xs font-medium backdrop-blur-md items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-camera"></i> Đổi ảnh bìa
+                </button>
+            </div>
+
+            <!-- 2. PHẦN THÔNG TIN CÁ NHÂN -->
+            <div class="px-6 pb-8 relative">
+                <!-- Avatar + Nút đổi ảnh -->
+                <div class="relative -mt-16 sm:-mt-20 mb-4 flex justify-between items-end">
+                    <div class="relative inline-block group">
+                        <div class="avatar-ring rounded-full shadow-xl">
+                            <img id="display-avatar" src="" alt="Avatar" onerror="this.src='https://placehold.co/300x300/3b82f6/ffffff?text=Avatar'" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-white dark:border-gray-900 bg-gray-200 dark:bg-gray-800">
+                        </div>
+                        
+                        <!-- Chấm trạng thái hoạt động -->
+                        <span id="status-dot" class="absolute bottom-2 right-2 w-5 h-5 rounded-full border-4 border-white dark:border-gray-900 bg-emerald-500" title="Đang hoạt động"></span>
+
+                        <!-- Nút camera đổi Avatar trực tiếp (Chỉ hiện khi đăng nhập Admin) -->
+                        <button onclick="openQuickEdit('avatar')" title="Đổi ảnh đại diện" class="admin-only hidden absolute inset-0 rounded-full bg-black/50 text-white flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                            <i class="fa-solid fa-camera text-xl mb-1"></i>
+                            <span class="text-[11px] font-medium">Đổi ảnh</span>
+                        </button>
+                    </div>
+
+                    <!-- Huy hiệu trạng thái -->
+                    <div class="mb-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span id="display-status-text">Sẵn sàng hợp tác</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tên & Tick Xanh Verify -->
+                <div class="mb-1 flex items-center gap-2 flex-wrap">
+                    <h1 id="display-name" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                        Nguyễn Thiên Thiên
+                    </h1>
+                    <!-- Huy hiệu Tick xanh chuẩn -->
+                    <span id="display-verified-badge" class="inline-flex items-center justify-center text-blue-500" title="Tài khoản đã xác minh">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                            <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <!-- Chức danh & Vị trí -->
+                <p id="display-title" class="text-sm sm:text-base font-medium text-blue-600 dark:text-blue-400 mb-2">
+                    Digital Creator & Full-Stack Developer
+                </p>
+                <div class="flex items-center gap-4 text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">
+                    <span class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-location-dot text-rose-500"></i>
+                        <span id="display-location">TP. Hồ Chí Minh, Việt Nam</span>
+                    </span>
+                </div>
+
+                <!-- Bio / Giới thiệu -->
+                <p id="display-bio" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed mb-5">
+                    Chào mừng bạn đến với trang cá nhân của mình!
+                </p>
+
+                <!-- Thẻ Kỹ năng / Lĩnh vực nổi bật -->
+                <div id="display-skills" class="flex flex-wrap gap-2 mb-7">
+                    <!-- Render bằng JS -->
+                </div>
+
+                <!-- 3. DANH SÁCH LIÊN KẾT MẠNG XÃ HỘI -->
+                <div class="space-y-3 mb-7">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Kết nối với tôi</h2>
+                        <button onclick="toggleAdminDrawer(true)" class="admin-only hidden text-xs text-blue-500 hover:underline cursor-pointer">+ Thêm liên kết</button>
+                    </div>
+                    <div id="display-socials" class="space-y-2.5">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+
+                <!-- 4. THÔNG TIN LIÊN HỆ NHANH & THANH TOÁN (COPY NHANH) -->
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Liên hệ & Thanh toán nhanh</h2>
+                    <div id="display-contacts" class="grid grid-cols-1 gap-2.5">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER & NÚT ĐĂNG NHẬP ADMIN TINH TẾ -->
+        <footer class="mt-8 text-center text-xs text-gray-500 dark:text-gray-400 flex flex-col items-center gap-2">
+            <p>© <span id="current-year"></span> <span id="footer-name">Nguyễn Thiên Thiên</span>. All rights reserved.</p>
+            <div class="flex items-center gap-3">
+                <button id="btn-login-trigger" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-200/70 dark:bg-gray-800/70 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 transition cursor-pointer">
+                    <i class="fa-solid fa-lock text-[11px]"></i>
+                    <span>Admin</span>
+                </button>
+                <button id="btn-logout-trigger" onclick="logoutAdmin()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
+                    <span>Đăng xuất Admin</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL ĐĂNG NHẬP ADMIN                                                 -->
+    <!-- ===================================================================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 dark:text-white">Đăng nhập Quản trị</h3>
+                        <p class="text-xs text-gray-500">Chỉnh sửa thông tin trang cá nhân</p>
+                    </div>
+                </div>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 mb-1.5">Tài khoản</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="login-username" required placeholder="Nhập tài khoản..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-900 text-sm outline-none transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 mb-1.5">Mật khẩu</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-900 text-sm outline-none transition">
+                    </div>
+                </div>
+                <p id="login-error" class="hidden text-xs text-rose-500 font-medium">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Sai tài khoản hoặc mật khẩu!
+                </p>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-blue-500/30 transition cursor-pointer">
+                    Đăng nhập ngay
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BẢNG ĐIỀU KHIỂN ADMIN (SLIDE-OVER DRAWER)                             -->
+    <!-- ===================================================================== -->
+    <div id="admin-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Nền tối mờ -->
+        <div onclick="toggleAdminDrawer(false)" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+        
+        <!-- Nội dung Drawer bên phải -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-800 shadow-2xl flex flex-col">
+            <!-- Header Drawer -->
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between bg-gray-50/50 dark:bg-gray-900/50">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <h2 class="font-bold text-base text-gray-900 dark:text-white">Bảng Điều Khiển Admin</h2>
+                </div>
+                <button onclick="toggleAdminDrawer(false)" class="w-8 h-8 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 flex items-center justify-center text-gray-500 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tabs điều hướng trong Admin -->
+            <div class="flex border-b border-gray-200 dark:border-gray-800 px-6 gap-4 text-xs font-semibold overflow-x-auto">
+                <button onclick="switchAdminTab('general')" id="tab-btn-general" class="admin-tab-btn py-3 border-b-2 border-blue-500 text-blue-600 dark:text-blue-400 whitespace-nowrap cursor-pointer">Hồ sơ & Ảnh</button>
+                <button onclick="switchAdminTab('socials')" id="tab-btn-socials" class="admin-tab-btn py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 whitespace-nowrap cursor-pointer">Mạng xã hội</button>
+                <button onclick="switchAdminTab('contacts')" id="tab-btn-contacts" class="admin-tab-btn py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 whitespace-nowrap cursor-pointer">Liên hệ & Bank</button>
+                <button onclick="switchAdminTab('export')" id="tab-btn-export" class="admin-tab-btn py-3 border-b-2 border-transparent text-emerald-600 dark:text-emerald-400 whitespace-nowrap cursor-pointer">
+                    <i class="fa-brands fa-github mr-1"></i>Lưu lên GitHub
+                </button>
+            </div>
+
+            <!-- Body Drawer (Cuộn được) -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                
+                <!-- TAB 1: THÔNG TIN CHUNG & ẢNH -->
+                <div id="admin-tab-general" class="space-y-5">
+                    <!-- Bật/Tắt Tick Xanh Verify -->
+                    <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-blue-500 text-xl"></i>
+                            <div>
+                                <p class="text-sm font-bold text-gray-900 dark:text-white">Huy hiệu Tick Xanh Verify</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Hiển thị dấu xác minh bên cạnh tên</p>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="input-verified" onchange="updateField('verified', this.checked)" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+
+                    <!-- Đổi Avatar -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase text-gray-500">Ảnh đại diện (Avatar)</label>
+                        <div class="flex items-center gap-3">
+                            <img id="preview-admin-avatar" src="" class="w-14 h-14 rounded-full object-cover border border-gray-300 dark:border-gray-700">
+                            <div class="flex-1 space-y-2">
+                                <input type="file" id="upload-avatar-file" accept="image/*" onchange="handleImageUpload(event, 'avatarUrl')" class="hidden">
+                                <button onclick="document.getElementById('upload-avatar-file').click()" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-medium transition cursor-pointer">
+                                    <i class="fa-solid fa-upload mr-1"></i> Tải ảnh từ máy
+                                </button>
+                                <input type="text" id="input-avatar-url" oninput="updateField('avatarUrl', this.value)" placeholder="Hoặc dán link URL ảnh..." class="w-full px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 text-xs outline-none focus:ring-1 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Đổi Ảnh Bìa -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase text-gray-500">Ảnh bìa (Banner)</label>
+                        <div class="space-y-2">
+                            <input type="file" id="upload-banner-file" accept="image/*" onchange="handleImageUpload(event, 'bannerUrl')" class="hidden">
+                            <div class="flex gap-2">
+                                <button onclick="document.getElementById('upload-banner-file').click()" class="px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-medium whitespace-nowrap transition cursor-pointer">
+                                    <i class="fa-solid fa-image mr-1"></i> Chọn ảnh bìa
+                                </button>
+                                <input type="text" id="input-banner-url" oninput="updateField('bannerUrl', this.value)" placeholder="Hoặc dán link URL ảnh bìa..." class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-xs outline-none focus:ring-1 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tên hiển thị -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Tên hiển thị</label>
+                        <input type="text" id="input-name" oninput="updateField('name', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <!-- Chức danh -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Chức danh / Nghề nghiệp</label>
+                        <input type="text" id="input-title" oninput="updateField('title', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <!-- Vị trí & Trạng thái -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Vị trí</label>
+                            <input type="text" id="input-location" oninput="updateField('location', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Trạng thái</label>
+                            <input type="text" id="input-status" oninput="updateField('statusText', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Bio -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Giới thiệu ngắn (Bio)</label>
+                        <textarea id="input-bio" rows="3" oninput="updateField('bio', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <!-- Kỹ năng (cách nhau bằng dấu phẩy) -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Thẻ nổi bật (cách nhau bởi dấu phẩy)</label>
+                        <input type="text" id="input-skills" oninput="updateSkills(this.value)" placeholder="VD: Designer, Developer, Freelancer" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- TAB 2: QUẢN LÝ MẠNG XÃ HỘI -->
+                <div id="admin-tab-socials" class="hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-gray-500">Thêm hoặc chỉnh sửa các nút liên kết hiển thị trên trang.</p>
+                        <button onclick="addNewSocial()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">
+                            + Thêm nút mới
+                        </button>
+                    </div>
+                    <div id="admin-socials-list" class="space-y-3">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: QUẢN LÝ LIÊN HỆ & NGÂN HÀNG -->
+                <div id="admin-tab-contacts" class="hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-gray-500">Thông tin số điện thoại, email, số tài khoản ngân hàng để khách copy nhanh.</p>
+                        <button onclick="addNewContact()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">
+                            + Thêm mục mới
+                        </button>
+                    </div>
+                    <div id="admin-contacts-list" class="space-y-3">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: XUẤT CODE ĐỂ UP LÊN GITHUB PAGES -->
+                <div id="admin-tab-export" class="hidden space-y-4">
+                    <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs space-y-2 text-gray-700 dark:text-gray-300">
+                        <p class="font-bold text-amber-600 dark:text-amber-400 text-sm">
+                            <i class="fa-solid fa-circle-info mr-1"></i> Lưu ý quan trọng khi dùng GitHub Pages:
+                        </p>
+                        <p>GitHub Pages là web tĩnh, các thay đổi hiện tại đang lưu tạm trên trình duyệt của bạn. Để <strong>tất cả mọi người</strong> khi truy cập link GitHub đều thấy ảnh và nội dung mới nhất:</p>
+                        <ol class="list-decimal pl-4 space-y-1">
+                            <li>Nhấn nút <strong>"Tải xuống file index.html mới"</strong> bên dưới.</li>
+                            <li>Tải file <code>index.html</code> vừa tải về đè lên file cũ trên Repository GitHub của bạn.</li>
+                        </ol>
+                    </div>
+
+                    <button onclick="downloadUpdatedHTML()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Tải xuống file index.html mới (Đã lưu dữ liệu)</span>
+                    </button>
+
+                    <div class="pt-4 border-t border-gray-200 dark:border-gray-800">
+                        <button onclick="resetToDefault()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 font-semibold text-xs transition cursor-pointer">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Khôi phục về dữ liệu gốc ban đầu
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Drawer -->
+            <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between bg-gray-50/50 dark:bg-gray-900/50">
+                <span class="text-xs text-emerald-500 font-medium"><i class="fa-solid fa-check mr-1"></i>Tự động lưu tạm thời</span>
+                <button onclick="toggleAdminDrawer(false)" class="px-5 py-2 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-bold cursor-pointer">
+                    Hoàn tất
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="px-4 py-2.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-semibold shadow-xl flex items-center gap-2">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toast-message">Đã sao chép!</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT XỬ LÝ LOGIC                                                -->
+    <!-- ===================================================================== -->
+    <script>
+        // Cấu hình tài khoản Admin
+        const ADMIN_CREDENTIALS = {
+            username: "admin",
+            password: "thienthien"
+        };
+
+        const STORAGE_KEY = "github_profile_data_v1";
+        const AUTH_KEY = "github_profile_admin_logged_in";
+
+        let profileData = {};
+        let isAdmin = false;
+
+        // Khởi chạy khi tải trang
+        window.onload = function() {
+            initTheme();
+            loadProfileData();
+            checkAdminSession();
+            renderProfile();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        };
+
+        // 1. QUẢN LÝ THEME (DARK / LIGHT)
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (savedTheme === 'light') {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon text-gray-700';
+            } else {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun text-amber-400';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                icon.className = 'fa-solid fa-moon text-gray-700';
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                icon.className = 'fa-solid fa-sun text-amber-400';
+            }
+        }
+
+        // 2. TẢI VÀ LƯU DỮ LIỆU
+        function loadProfileData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    profileData = JSON.parse(saved);
+                } catch (e) {
+                    profileData = JSON.parse(JSON.stringify(DEFAULT_PROFILE_DATA));
+                }
+            } else {
+                profileData = JSON.parse(JSON.stringify(DEFAULT_PROFILE_DATA));
+            }
+        }
+
+        function saveProfileData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(profileData));
+            } catch (e) {
+                showToast("Ảnh quá lớn để lưu bộ nhớ đệm, hãy dùng link URL hoặc xuất file HTML!", "error");
+            }
+            renderProfile();
+        }
+
+        // 3. HIỂN THỊ DỮ LIỆU RA GIAO DIỆN CHÍNH
+        function renderProfile() {
+            // Ảnh bìa & Avatar
+            document.getElementById('display-banner').src = profileData.bannerUrl;
+            document.getElementById('display-avatar').src = profileData.avatarUrl;
+            
+            // Thông tin chữ
+            document.getElementById('display-name').textContent = profileData.name;
+            document.getElementById('footer-name').textContent = profileData.name;
+            document.title = `${profileData.name} | Profile Cá Nhân`;
+            document.getElementById('display-title').textContent = profileData.title;
+            document.getElementById('display-location').textContent = profileData.location;
+            document.getElementById('display-status-text').textContent = profileData.statusText;
+            document.getElementById('display-bio').textContent = profileData.bio;
+
+            // Tick xanh Verify
+            const badge = document.getElementById('display-verified-badge');
+            if (profileData.verified) {
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-flex');
+            }
+
+            // Kỹ năng
+            const skillsContainer = document.getElementById('display-skills');
+            skillsContainer.innerHTML = (profileData.skills || []).map(skill => `
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-gray-200/70 dark:bg-gray-800/90 text-gray-700 dark:text-gray-300 border border-gray-300/50 dark:border-gray-700/50">
+                    ${escapeHTML(skill)}
+                </span>
+            `).join('');
+
+            // Danh sách mạng xã hội
+            const socialsContainer = document.getElementById('display-socials');
+            socialsContainer.innerHTML = (profileData.socials || []).map(item => `
+                <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" 
+                   class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/60 dark:bg-gray-800/60 hover:bg-white dark:hover:bg-gray-800 border border-gray-200/80 dark:border-gray-700/60 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-lg shadow-sm transition-transform group-hover:scale-110" style="background-color: ${escapeHTML(item.color || '#3b82f6')}">
+                            <i class="${escapeHTML(item.icon || 'fa-solid fa-link')}"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                ${escapeHTML(item.name)}
+                            </h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">${escapeHTML(item.subtitle || '')}</p>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </div>
+                </a>
+            `).join('');
+
+            // Danh sách liên hệ nhanh (Copy)
+            const contactsContainer = document.getElementById('display-contacts');
+            contactsContainer.innerHTML = (profileData.contacts || []).map(c => `
+                <div onclick="copyText('${escapeHTML(c.value)}', '${escapeHTML(c.label)}')" 
+                     class="flex items-center justify-between p-3 rounded-xl bg-gray-100/80 dark:bg-gray-800/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 border border-transparent hover:border-blue-500/30 cursor-pointer transition group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                            <i class="${escapeHTML(c.icon || 'fa-solid fa-address-card')} text-xs"></i>
+                        </div>
+                        <div class="truncate">
+                            <p class="text-[11px] text-gray-500 dark:text-gray-400">${escapeHTML(c.label)}</p>
+                            <p class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">${escapeHTML(c.value)}</p>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-gray-800 text-[11px] font-medium text-gray-600 dark:text-gray-300 shadow-xs group-hover:bg-blue-600 group-hover:text-white transition shrink-0 ml-2">
+                        <i class="fa-regular fa-copy mr-1"></i>Copy
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // 4. HỆ THỐNG ĐĂNG NHẬP ADMIN
+        function checkAdminSession() {
+            if (sessionStorage.getItem(AUTH_KEY) === 'true') {
+                setAdminState(true);
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-modal').classList.add('flex');
+            document.getElementById('login-username').focus();
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('flex');
+            document.getElementById('login-error').classList.add('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value;
+
+            if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
+                sessionStorage.setItem(AUTH_KEY, 'true');
+                setAdminState(true);
+                closeLoginModal();
+                showToast("Đăng nhập Admin thành công!");
+                toggleAdminDrawer(true);
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem(AUTH_KEY);
+            setAdminState(false);
+            toggleAdminDrawer(false);
+            showToast("Đã đăng xuất chế độ Admin");
+        }
+
+        function setAdminState(loggedIn) {
+            isAdmin = loggedIn;
+            const adminElements = document.querySelectorAll('.admin-only');
+            const btnPanel = document.getElementById('btn-open-admin-panel');
+            const btnLogin = document.getElementById('btn-login-trigger');
+            const btnLogout = document.getElementById('btn-logout-trigger');
+
+            if (loggedIn) {
+                adminElements.forEach(el => {
+                    el.classList.remove('hidden');
+                    if (el.tagName === 'BUTTON' && el.classList.contains('flex-col')) {
+                        el.classList.add('flex');
+                    } else if (el.tagName === 'BUTTON') {
+                        el.classList.add('inline-flex');
+                    }
+                });
+                btnPanel.classList.remove('hidden');
+                btnPanel.classList.add('inline-flex');
+                btnLogin.classList.add('hidden');
+                btnLogout.classList.remove('hidden');
+                btnLogout.classList.add('inline-flex');
+            } else {
+                adminElements.forEach(el => el.classList.add('hidden'));
+                btnPanel.classList.add('hidden');
+                btnPanel.classList.remove('inline-flex');
+                btnLogin.classList.remove('hidden');
+                btnLogout.classList.add('hidden');
+                btnLogout.classList.remove('inline-flex');
+            }
+        }
+
+        // 5. BẢNG ĐIỀU KHIỂN ADMIN (DRAWER)
+        function toggleAdminDrawer(show) {
+            const drawer = document.getElementById('admin-drawer');
+            if (show) {
+                populateAdminForm();
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function openQuickEdit(type) {
+            toggleAdminDrawer(true);
+            switchAdminTab('general');
+            if (type === 'avatar') {
+                document.getElementById('input-avatar-url').focus();
+            } else if (type === 'banner') {
+                document.getElementById('input-banner-url').focus();
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            ['general', 'socials', 'contacts', 'export'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.classList.remove('border-blue-500', 'text-blue-600', 'dark:text-blue-400');
+                btn.classList.add('border-transparent');
+            });
+
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.add('border-blue-500', 'text-blue-600', 'dark:text-blue-400');
+            activeBtn.classList.remove('border-transparent');
+        }
+
+        function populateAdminForm() {
+            document.getElementById('input-verified').checked = !!profileData.verified;
+            document.getElementById('preview-admin-avatar').src = profileData.avatarUrl;
+            document.getElementById('input-avatar-url').value = profileData.avatarUrl;
+            document.getElementById('input-banner-url').value = profileData.bannerUrl;
+            document.getElementById('input-name').value = profileData.name;
+            document.getElementById('input-title').value = profileData.title;
+            document.getElementById('input-location').value = profileData.location;
+            document.getElementById('input-status').value = profileData.statusText;
+            document.getElementById('input-bio').value = profileData.bio;
+            document.getElementById('input-skills').value = (profileData.skills || []).join(', ');
+
+            renderAdminSocials();
+            renderAdminContacts();
+        }
+
+        function updateField(key, value) {
+            profileData[key] = value;
+            if (key === 'avatarUrl') {
+                document.getElementById('preview-admin-avatar').src = value;
+            }
+            saveProfileData();
+        }
+
+        function updateSkills(value) {
+            profileData.skills = value.split(',').map(s => s.trim()).filter(s => s !== '');
+            saveProfileData();
+        }
+
+        // Xử lý Upload ảnh từ máy tính (nén nhẹ để tối ưu dung lượng)
+        function handleImageUpload(event, targetKey) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = targetKey === 'avatarUrl' ? 400 : 1000;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    updateField(targetKey, compressedDataUrl);
+                    
+                    if (targetKey === 'avatarUrl') {
+                        document.getElementById('input-avatar-url').value = compressedDataUrl;
+                    } else {
+                        document.getElementById('input-banner-url').value = compressedDataUrl;
+                    }
+                    showToast("Đã cập nhật ảnh mới!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Quản lý danh sách Mạng xã hội trong Admin
+        function renderAdminSocials() {
+            const list = document.getElementById('admin-socials-list');
+            list.innerHTML = (profileData.socials || []).map((item, idx) => `
+                <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-gray-800/80 space-y-2.5 border border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-blue-500">#${idx + 1} Liên kết</span>
+                        <button onclick="removeSocial(${idx})" class="text-xs text-rose-500 hover:underline cursor-pointer">
+                            <i class="fa-solid fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" value="${escapeHTML(item.name)}" onchange="updateSocial(${idx}, 'name', this.value)" placeholder="Tên hiển thị (VD: Facebook)" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-900 text-xs outline-none">
+                        <input type="text" value="${escapeHTML(item.subtitle)}" onchange="updateSocial(${idx}, 'subtitle', this.value)" placeholder="Mô tả phụ" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-900 text-xs outline-none">
+                    </div>
+                    <input type="text" value="${escapeHTML(item.url)}" onchange="updateSocial(${idx}, 'url', this.value)" placeholder="Đường dẫn URL (https://...)" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-900 text-xs outline-none">
+                    <div class="grid grid-cols-3 gap-2 items-center">
+                        <div class="col-span-2">
+                            <input type="text" value="${escapeHTML(item.icon)}" onchange="updateSocial(${idx}, 'icon', this.value)" placeholder="Icon FontAwesome (VD: fa-brands fa-facebook)" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-900 text-xs outline-none">
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <input type="color" value="${escapeHTML(item.color || '#3b82f6')}" onchange="updateSocial(${idx}, 'color', this.value)" class="w-8 h-7 rounded cursor-pointer border-0">
+                            <span class="text-[11px] text-gray-500">Màu nền</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addNewSocial() {
+            profileData.socials.push({
+                id: 's' + Date.now(),
+                name: "Liên kết mới",
+                subtitle: "Mô tả ngắn gọn",
+                url: "https://",
+                icon: "fa-solid fa-globe",
+                color: "#3b82f6"
+            });
+            saveProfileData();
+            renderAdminSocials();
+        }
+
+        function updateSocial(index, key, value) {
+            profileData.socials[index][key] = value;
+            saveProfileData();
+        }
+
+        function removeSocial(index) {
+            profileData.socials.splice(index, 1);
+            saveProfileData();
+            renderAdminSocials();
+        }
+
+        // Quản lý Liên hệ & Ngân hàng trong Admin
+        function renderAdminContacts() {
+            const list = document.getElementById('admin-contacts-list');
+            list.innerHTML = (profileData.contacts || []).map((item, idx) => `
+                <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-gray-800/80 space-y-2 border border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-500">Mục #${idx + 1}</span>
+                        <button onclick="removeContact(${idx})" class="text-xs text-rose-500 hover:underline cursor-pointer">
+                            <i class="fa-solid fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                    <input type="text" value="${escapeHTML(item.label)}" onchange="updateContact(${idx}, 'label', this.value)" placeholder="Tiêu đề (VD: MB Bank - Chủ TK)" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-900 text-xs outline-none">
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="text" value="${escapeHTML(item.value)}" onchange="updateContact(${idx}, 'value', this.value)" placeholder="Nội dung copy" class="col-span-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-900 text-xs outline-none">
+                        <input type="text" value="${escapeHTML(item.icon)}" onchange="updateContact(${idx}, 'icon', this.value)" placeholder="Icon FA" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-900 text-xs outline-none">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addNewContact() {
+            profileData.contacts.push({
+                id: 'c' + Date.now(),
+                label: "Tài khoản Ngân hàng",
+                value: "0123456789",
+                icon: "fa-solid fa-building-columns"
+            });
+            saveProfileData();
+            renderAdminContacts();
+        }
+
+        function updateContact(index, key, value) {
+            profileData.contacts[index][key] = value;
+            saveProfileData();
+        }
+
+        function removeContact(index) {
+            profileData.contacts.splice(index, 1);
+            saveProfileData();
+            renderAdminContacts();
+        }
+
+        // 6. XUẤT FILE INDEX.HTML MỚI ĐỂ UPLOAD LÊN GITHUB PAGES
+        function downloadUpdatedHTML() {
+            // Đóng drawer tạm thời để chụp mã nguồn sạch sẽ
+            const drawer = document.getElementById('admin-drawer');
+            const wasHidden = drawer.classList.contains('hidden');
+            drawer.classList.add('hidden');
+
+            // Lấy toàn bộ HTML hiện tại của trang
+            let fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+            // Thay thế khối DEFAULT_PROFILE_DATA bằng dữ liệu mới nhất của người dùng
+            const newConfigCode = `const DEFAULT_PROFILE_DATA = ${JSON.stringify(profileData, null, 4)};`;
+            fullHTML = fullHTML.replace(
+                /const DEFAULT_PROFILE_DATA = [\s\S]*?;\s*(?=<\/script>)/,
+                newConfigCode + "\n    "
+            );
+
+            // Tạo file tải xuống
+            const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            if (!wasHidden) drawer.classList.remove('hidden');
+            showToast("Đã tải xuống index.html mới! Hãy up file này lên GitHub.");
+        }
+
+        function resetToDefault() {
+            localStorage.removeItem(STORAGE_KEY);
+            profileData = JSON.parse(JSON.stringify(DEFAULT_PROFILE_DATA));
+            renderProfile();
+            populateAdminForm();
+            showToast("Đã khôi phục dữ liệu mặc định!");
+        }
+
+        // 7. TIỆN ÍCH COPY & TOAST
+        function copyText(text, label) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(`Đã sao chép ${label}: ${text}`);
+        }
+
+        let toastTimeout;
+        function showToast(message, type = "success") {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            if (type === "error") {
+                iconEl.className = "fa-solid fa-circle-exclamation text-rose-500";
+            } else {
+                iconEl.className = "fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600";
+            }
+
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 3000);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
